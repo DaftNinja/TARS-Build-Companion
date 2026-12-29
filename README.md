@@ -14,4 +14,4 @@ The Print page makes ready-arranged plates as 3MF files. `plate.js` builds them 
 
 Progress is kept in each builder's own browser.
 
-Contains contributions by Charles-Olivier Dion (AtomikSpace). Based on [TARS-AI V3](https://github.com/TARS-AI-Community/TARS-AI/wiki/V3) by AtomikSpace, licensed CC BY-NC 4.0. Credit the original. No commercial use.
+Contains original contributions by Charlie Diaz. Based on the community project [TARS-AI V3](https://github.com/TARS-AI-Community/TARS-AI/wiki/V3), licensed CC BY-NC 4.0. Credit the original. No commercial use.
