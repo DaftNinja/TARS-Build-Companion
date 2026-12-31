@@ -4,7 +4,11 @@ A step-by-step build app for TARS V3.1, a fork of [TARS-AI V3](https://github.co
 
 ## Get the app
 
-There is nothing to install or build. You download the files and open one of them in a web browser. You need a computer with an up-to-date browser such as Chrome, Edge, Firefox or Safari.
+**Open it online: <https://daftninja.github.io/TARS-Build-Companion/>**
+
+That works on a computer, phone or tablet, with nothing to download, and it's always the latest version. Your progress is saved in the browser you use.
+
+To use it without an internet connection, get your own copy with one of the options below. There is nothing to install or build. You download the files and open one of them in an up-to-date browser such as Chrome, Edge, Firefox or Safari. Your own copy keeps its progress separately from the online one.
 
 ### Option 1: download a zip
 
@@ -30,9 +34,9 @@ Then open `index.html`. You can double-click it, or use one of these:
 - Mac: `open index.html`
 - Linux and Raspberry Pi: `xdg-open index.html`
 
-## Use it on a phone or tablet
+## Use your own copy on a phone or tablet
 
-Phones and tablets don't reliably open a downloaded folder like this one, so let your computer serve it. The computer needs [Python 3](https://www.python.org/downloads/), and both devices must be on the same Wi-Fi.
+The online version is the easy way to do this. To use your own copy instead, follow these steps. Phones and tablets don't reliably open a downloaded folder like this one, so let your computer serve it. The computer needs [Python 3](https://www.python.org/downloads/), and both devices must be on the same Wi-Fi.
 
 1. In a terminal in the app's folder, run `python3 -m http.server 8000`. On Windows, use `py -m http.server 8000`.
 2. Find the computer's IP address. Run `ipconfig` on Windows, `ipconfig getifaddr en0` on a Mac, or `hostname -I` on Linux.
@@ -40,7 +44,7 @@ Phones and tablets don't reliably open a downloaded folder like this one, so let
 
 Press Ctrl+C in the terminal to stop. Anyone on the same network can open the page while it's running.
 
-## Update it
+## Update your own copy
 
 Your progress is saved in the browser you used, on that device. It isn't in the app's folder, and it doesn't move to other browsers or devices. Keep the folder in the same place when you update, because some browsers treat a moved page as a new one.
 
@@ -51,14 +55,14 @@ Then reload the page.
 
 ## If something goes wrong
 
-- **You see code instead of the app:** you clicked `index.html` on GitHub. Download the files first, then open your own copy.
+- **You see code instead of the app:** you clicked `index.html` on GitHub. Use the online link above, or download the files and open your own copy.
 - **The page is blank or has no pictures:** the app is still inside the zip, or `index.html` was moved on its own. Unzip everything and keep the files together.
 - **Pictures show instead of the 3D model:** your browser can't draw 3D. Turn on hardware acceleration in its settings or try another browser. The pictures cover the same steps.
 - **The text looks plain:** the app loads its fonts from Google. It still works without them.
 
-## Host it
+## Host it yourself
 
-Copy these files to any static web host, such as GitHub Pages, and open `index.html`. There is no build step or server code.
+The online version is served by GitHub Pages from the `main` branch, so a push to `main` updates it. To host another one, copy these files to any static web host, such as GitHub Pages, and open `index.html`. There is no build step or server code.
 
 ## How it's put together
 
