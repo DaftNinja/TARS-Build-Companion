@@ -2,9 +2,9 @@
 
 A step-by-step build app for TARS V3.1, a fork of [TARS-AI V3](https://github.com/TARS-AI-Community/TARS-AI/wiki/V3) with redesigned hands, arms, shoulders and leg mounts. V3.1 has not been merged into the official project yet.
 
-GitHub only shows the code when you click `index.html` here. To use the app, download the repository as a zip, unzip it, and double-click `index.html` in this folder.
+GitHub only shows the code when you click `index.html` here. To use the app, download the repository as a zip, unzip it, and double-click `index.html`.
 
-To host it, copy this folder to any static web host, such as GitHub Pages, and open `index.html`. It has no build step or server. You can also unzip the folder and double-click `index.html`; the 3D model works that way too. Keep the files together, and unzip before opening.
+To host it, copy these files to any static web host, such as GitHub Pages, and open `index.html`. It has no build step or server. You can also unzip the folder and double-click `index.html`; the 3D model works that way too. Keep the files together, and unzip before opening.
 
 All steps, prints, parts, wiring, servo and fix text is in `data.js`. The page and 3D viewer are in `index.html` and `app.js`.
 
@@ -25,4 +25,4 @@ Based on the mechanical puppet designs by Christopher Nolan, Nathan Crowley, and
 - **[V3](https://github.com/TARS-AI-Community/TARS-AI/tree/V3/3d%20Printer%20Files/A.%20Required):** the version V3.1 is built on. Contributors: everyone listed for V2, plus rob_67 and robottwo. Contains contributions by Charles-Olivier Dion (AtomikSpace).
 - **V3.1:** redesigned hands, arms, shoulders and leg mounts by [Daft Ninja](https://github.com/DaftNinja).
 
-The TARS-AI repository is published under CC BY-NC 4.0. See [ATTRIBUTION.md](../../ATTRIBUTION.md) and [DUAL-LICENSE.md](../../DUAL-LICENSE.md).
+This app was split out of the TARS-AI repository, which is published under CC BY-NC 4.0. The same [licence](LICENSE) applies here. See [ATTRIBUTION.md](ATTRIBUTION.md) and [DUAL-LICENSE.md](DUAL-LICENSE.md).
