@@ -70,7 +70,7 @@ const PAGES = {
       ${s.warn ? `<p class="warn">${esc(s.warn)}</p>` : ''}
       ${hw.length ? `<ul class="hw">${hw.map(h => `<li><b>${h[1]} ×</b> ${esc(h[0])}</li>`).join('')}</ul>` : ''}
       <div>${T.map(([i, t]) => tick(tk(s, i, sd), esc(t))).join('')}</div>
-      ${(s.code || []).filter(c => ok(c[2])).map(c => `<div class="code"><div>${c[0]}<button data-act="copy">Copy</button></div><pre>${esc(c[1])}</pre></div>`).join('')}
+      ${codes(s.code)}
       ${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
       ${[...(s.link ? [s.link] : []), ...(s.links || [])].filter(l => ok(l[2])).map(l => `<p><a href="${/^https/.test(l[0]) ? l[0] + '" target="_blank" rel="noopener' : '#' + l[0]}">${esc(l[1])}</a></p>`).join('')}
       <div class="foot"><button class="alt" data-act="prev" ${n || (s.both && side == 'right') ? '' : 'disabled'}>Back</button>
@@ -132,7 +132,8 @@ const PAGES = {
       <p class="lead">Based on TARS-AI V3 by AtomikSpace, licensed CC BY-NC 4.0. Credit the original, and don’t use it commercially. <a href="https://github.com/TARS-AI-Community/TARS-AI/wiki/V3" target="_blank" rel="noopener">Original V3 guide</a></p><p class="lead"><a href="https://github.com/DaftNinja" target="_blank" rel="noopener">V3.1 by Daft Ninja</a></p>`;
   },
 };
-const fixRows = L => L.length ? L.map(f => `<div class="fix"><b>${esc(f[1])}</b><p>${esc(f[2])}.</p><p>${esc(f[3])}.</p><button class="alt" data-go="${f[4]}">See the step</button></div>`).join('') : '<p class="note">No match. Try one word, such as buzz or stiff.</p>';
+const codes = L => (L || []).filter(c => ok(c[2])).map(c => `<div class="code"><div>${c[0]}<button data-act="copy">Copy</button></div><pre>${esc(c[1])}</pre></div>`).join('');
+const fixRows = L => L.length ? L.map(f => `<div class="fix"><b>${esc(f[1])}</b><p>${esc(f[2])}.</p><p>${esc(f[3])}.</p>${codes(f[6])}<button class="alt" data-go="${f[4]}">See the step</button></div>`).join('') : '<p class="note">No match. Try one word, such as buzz or stiff.</p>';
 function ini() {
   const full = get('hand', false);
   return opts().arms ? `arms_present = True\nleftHandMax = ${full ? 300 : 360}\nrightHandMax = ${full ? 420 : 360}` : 'arms_present = False';

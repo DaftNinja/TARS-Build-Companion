@@ -430,7 +430,7 @@ const GROUPS = {
   data: { name: 'Data', hash: 'wiring-data', has: id => /^(i2c|screen|camera|sound)/.test(id), hide: /^inside\.(wire_red|wire_black|servo_leads|lever_)/, names: ['pi_board', 'pca_board', 'ina_board'], look: 'inside.pi_board inside.pca_board' },
 };
 
-// ---------- fixes: where, problem, cause, fix, step, condition
+// ---------- fixes: where, problem, cause, fix, step, condition, code (same shape as a step's)
 const FIXES = [
   ['Hands', 'Jaw ends don’t line up', 'The gears are one tooth out', 'Take out the four forearm pins and mesh the gears again', 'hand-mesh', arms],
   ['Hands', 'Jaws tilt as they open', 'A level link is on the wrong side, or its pin missed it', 'Both links go on the closed side, with one pin at each end', 'hand-pin', arms],
@@ -457,6 +457,8 @@ const FIXES = [
   ['Power', 'TARS says the INA260 isn’t detected', 'A1 is bridged instead of A0, so the address is 0x44, or both are, which makes it 0x45. TARS only looks at 0x41', 'Bridge A0 only and clear the solder off A1. Check with i2cdetect -y 1', 'power-tray', sensor],
   ['Power', 'The battery current always reads 0', 'Solder is joining Vin+ and Vin−, so the current skips the sensor', 'Unplug the battery, then clear the solder between the two joints', 'power-wires', sensor],
   ['Power', 'Pi or servos restart when several servos move', 'The servo converter can supply about 5 A, and several MG996Rs moving together can ask for more', 'Move fewer at once, and check the converter still reads 6.2 V', 'power-wires'],
+  ['Power', 'TARS crashes as it starts, with an OpenCV (cv2) error', 'The error is AttributeError: module \'cv2\' has no attribute \'HOGDescriptor\', or \'CascadeClassifier\'. The installer fetched OpenCV 5, which no longer has the two detectors TARS uses to find faces and bodies', 'Go back to OpenCV 4 with the commands below. The last line should show a version starting with 4, then True True. Then start TARS again. If you ever install TARS from scratch, check this again', 'tars-code', 0,
+    [['Terminal', 'cd ~/TARS-AI/src\nsource .venv/bin/activate\npip install --no-cache-dir "opencv-python<5"\npython -c "import cv2; print(cv2.__version__, hasattr(cv2, \'HOGDescriptor\'), hasattr(cv2, \'CascadeClassifier\'))"']]],
   ['Power', 'TARS doesn’t react to “hey TARS”', 'The wake word recording was poor, or the wrong microphone is in use', 'Delete src/tts/hey_tars_templates.pkl, start TARS again and record it in a quiet room. Check that the sound card is plugged in', 'first-talk'],
   ['Power', 'TARS wakes up but never answers questions', 'llm_backend isn’t openai, the API key is missing or wrong, or there is no internet', 'Check llm_backend in config.ini, the key in .env, the WiFi, and that your OpenAI account has credit', 'tars-code'],
   ['Power', 'The web page doesn’t open', 'TARS isn’t running, or your phone is on another network', 'Start TARS and join the same WiFi. If tars.local doesn’t work, run hostname -I on the Pi and open that address', 'first-talk'],
